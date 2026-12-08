@@ -1,0 +1,33 @@
+{
+  "modelPath": "./training/tfjs_smoke2/model.json",
+  "format": "tfod",
+  "input": {
+    "width": 320,
+    "height": 320,
+    "type": "uint8",
+    "normalize": "none"
+  },
+  "outputs": {
+    "boxes": "detection_boxes",
+    "scores": "detection_scores",
+    "classes": "detection_classes",
+    "count": "num_detections"
+  },
+  "labels": [
+    "billete_20",
+    "billete_50",
+    "billete_100",
+    "billete_200",
+    "billete_500",
+    "billete_1000",
+    "moneda_1",
+    "moneda_2",
+    "moneda_5",
+    "moneda_10",
+    "moneda_20"
+  ],
+  "classIdOffset": 1,
+  "minScore": 0.2,
+  "maxDetections": 25,
+  "nmsIou": 0.45
+}

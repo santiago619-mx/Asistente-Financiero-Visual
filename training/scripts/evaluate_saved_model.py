@@ -323,14 +323,11 @@ def main() -> int:
         outputs = signature(**{input_name: image_tensor})
         image_tensor = None
 
-        boxes_tensor = output_map["boxes"][1]
-        scores_tensor = output_map["scores"][1]
-        classes_tensor = output_map["classes"][1]
-        count_tensor = output_map["count"][1] if output_map["count"] else None
-
-        boxes = boxes_tensor.numpy()[0]
-        scores = scores_tensor.numpy()[0]
-        classes = classes_tensor.numpy()[0]
+        boxes = outputs[output_map["boxes"][0]].numpy()[0]
+        scores = outputs[output_map["scores"][0]].numpy()[0]
+        classes = outputs[output_map["classes"][0]].numpy()[0]
+        count_name = output_map["count"][0] if output_map["count"] else None
+        count_tensor = outputs[count_name] if count_name else None
         total = int(count_tensor.numpy().reshape(-1)[0]) if count_tensor is not None else len(scores)
         total = min(total, len(boxes), len(scores), len(classes), args.max_detections)
 

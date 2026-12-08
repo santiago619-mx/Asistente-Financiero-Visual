@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Prueba del detector</title>
+</head>
+<body>
+  <pre id="out">Cargando…</pre>
+  <script type="module">
+    import { ModelDetector } from './js/detector.js';
+
+    const out = document.getElementById('out');
+    const log = (text) => { out.textContent += `\n${text}`; console.log(text); };
+
+    (async () => {
+      try {
+        const image = new Image();
+        image.src = './training/dataset/images/test/billete-100-anverso-12.jpeg';
+        await image.decode();
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 480;
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#222';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        const scale = Math.min(canvas.width / image.width, canvas.height / image.height);
+        const width = image.width * scale;
+        const height = image.height * scale;
+        context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+
+        const video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.srcObject = canvas.captureStream(5);
+        document.body.appendChild(video);
+        await video.play().catch(() => {});
+        for (let i = 0; i < 40 && video.readyState < 2; i += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+        log(`video readyState=${video.readyState} ${video.videoWidth}x${video.videoHeight}`);
+
+        const detector = new ModelDetector();
+        const info = await detector.load({ onProgress: (progress) => console.log('progreso', progress) });
+        log(`modelo listo backend=${info.backend} input=${info.inputSize} salidas=${JSON.stringify(info.outputs)}`);
+        const detections = await detector.detect(video);
+        log(`detecciones=${JSON.stringify(detections)}`);
+        const labels = detections.map((item) => `${item.classKey}@${item.score.toFixed(3)}`).join(', ');
+        log(`resumen=${labels || 'ninguna'}`);
+        document.title = 'DONE';
+        detector.dispose();
+      } catch (error) {
+        log(`ERROR ${error?.stack || error}`);
+        document.title = 'ERROR';
+      }
+    })();
+  </script>
+</body>
+</html>

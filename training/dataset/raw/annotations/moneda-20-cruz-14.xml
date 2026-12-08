@@ -1,0 +1,26 @@
+<annotation>
+	<folder>images</folder>
+	<filename>moneda-20-cruz-14.jpg</filename>
+	<path>C:\Users\santi\OneDrive\Documents\IA\proyecto\training\dataset\raw\images\moneda-20-cruz-14.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>3264</width>
+		<height>2440</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>moneda_20</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>1304</xmin>
+			<ymin>493</ymin>
+			<xmax>2457</xmax>
+			<ymax>1514</ymax>
+		</bndbox>
+	</object>
+</annotation>

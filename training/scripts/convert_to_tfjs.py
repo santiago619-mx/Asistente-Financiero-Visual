@@ -44,9 +44,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--saved-model", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("model"))
     parser.add_argument("--model-config", type=Path, default=Path("model/model-config.json"))
+    parser.add_argument("--model-path", default="./model/model.json",
+                        help="Ruta que la app usará en model-config.json.")
     parser.add_argument("--signature", default="serving_default")
     parser.add_argument("--size", type=int, default=320)
     parser.add_argument("--quantize", choices=["none", "uint8", "float16"], default="none")
+    parser.add_argument("--skip-op-check", action="store_true",
+                        help="Permite convertir grafos con ops que TFJS valida pero no ejecuta.")
     parser.add_argument("--force", action="store_true", help="Borra el contenido previo de --output.")
     return parser.parse_args()
 
@@ -55,8 +59,92 @@ def compact(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", str(name).lower().replace(":", ""))
 
 
+def clean_tfjs_name(name: str) -> str:
+    return re.sub(r":\d+$", "", str(name))
+
+
+def resolve_tfjs_output_names(model_json: dict, semantic: dict[str, str]) -> dict[str, str]:
+    """Lee los nombres reales del GraphModel TFJS.
+
+    `tensorflowjs_converter` conserva algunas claves de la firma, pero renombra
+    otras a Identity/Identity_1/... y la app recibe los nombres del grafo. Se
+    usan las formas para identificar cajas y contador; las dos salidas [1, N]
+    restantes siguen el orden de la firma envuelta: clases y luego scores.
+    """
+    signature = model_json.get("signature") or {}
+    raw = signature.get("outputs") or {}
+    entries = []
+    for key, info in raw.items():
+        name = clean_tfjs_name(info.get("name") or key)
+        dims = []
+        for dim in (info.get("tensorShape") or {}).get("dim", []):
+            try:
+                dims.append(int(dim.get("size")))
+            except (TypeError, ValueError):
+                dims.append(-1)
+        entries.append({"name": name, "dims": dims, "compact": compact(name)})
+
+    if not entries:
+        return semantic
+
+    used = set()
+
+    def exact_or_shape(wanted: str, predicate) -> str | None:
+        target = compact(wanted)
+        for entry in entries:
+            if entry["name"] in used:
+                continue
+            if entry["compact"] == target:
+                used.add(entry["name"])
+                return entry["name"]
+        for entry in entries:
+            if entry["name"] in used:
+                continue
+            if predicate(entry["dims"]):
+                used.add(entry["name"])
+                return entry["name"]
+        return None
+
+    boxes = exact_or_shape(
+        semantic.get("boxes", "detection_boxes"),
+        lambda dims: len(dims) == 3 and dims[-1] == 4,
+    )
+    count = exact_or_shape(
+        semantic.get("count", "num_detections"),
+        lambda dims: len(dims) <= 1,
+    )
+
+    rank2 = [
+        entry for entry in entries
+        if entry["name"] not in used
+        and len(entry["dims"]) == 2
+        and not re.search(r"raw|anchor|proposal|multiclass", entry["compact"])
+    ]
+    classes = exact_or_shape(
+        semantic.get("classes", "detection_classes"),
+        lambda dims: False,
+    )
+    if classes is None and rank2:
+        classes = rank2.pop(0)["name"]
+        used.add(classes)
+    scores = exact_or_shape(
+        semantic.get("scores", "detection_scores"),
+        lambda dims: False,
+    )
+    if scores is None and rank2:
+        scores = rank2.pop(0)["name"]
+        used.add(scores)
+
+    return {
+        "boxes": boxes or semantic.get("boxes", "detection_boxes"),
+        "scores": scores or semantic.get("scores", "detection_scores"),
+        "classes": classes or semantic.get("classes", "detection_classes"),
+        "count": count or semantic.get("count", "num_detections"),
+    }
+
+
 def resolve_output_names(outputs: dict) -> dict[str, str]:
-    entries = list(outputs.items())
+    entries = list(outputs.keys())
 
     def take(wanted: str, exclude: str | None = None) -> str | None:
         target = compact(wanted)
@@ -129,6 +217,12 @@ def main() -> int:
 
     converter = shutil.which("tensorflowjs_converter")
     if converter is None:
+        local = Path(sys.executable).with_name("tensorflowjs_converter.exe")
+        if not local.exists():
+            local = Path(sys.executable).with_name("tensorflowjs_converter")
+        if local.exists():
+            converter = str(local)
+    if converter is None:
         print(
             "ERROR: no se encontró tensorflowjs_converter. Instala tensorflowjs:\n"
             "  pip install tensorflowjs==4.22.0",
@@ -160,7 +254,9 @@ def main() -> int:
     height = input_shape[1] if len(input_shape) > 2 and input_shape[1] else args.size
     width = input_shape[2] if len(input_shape) > 2 and input_shape[2] else args.size
     input_dtype = input_spec.dtype.name
-    input_type = "uint8" if input_dtype == "uint8" else ("int32" if input_dtype == "int32" else "float32")
+    # TensorFlow.js no tiene dtype uint8: el convertidor expone la entrada como
+    # int32. La app debe preparar el tensor con ese mismo dtype.
+    input_type = "int32" if input_dtype in {"uint8", "int32"} else "float32"
 
     outputs = resolve_output_names(signature.structured_outputs)
     print("Entrada:", input_name, input_shape, input_dtype)
@@ -177,6 +273,8 @@ def main() -> int:
         command.append("--quantize_uint8")
     elif args.quantize == "float16":
         command.append("--quantize_float16")
+    if args.skip_op_check:
+        command.append("--skip_op_check")
     command.extend([str(args.saved_model), str(args.output)])
 
     print("Ejecutando:", " ".join(command))
@@ -192,6 +290,8 @@ def main() -> int:
 
     # Verifica que model.json sea JSON válido y que los shards existan.
     data = json.loads(model_json.read_text(encoding="utf-8"))
+    outputs = resolve_tfjs_output_names(data, outputs)
+    print("Salidas TFJS reales:", outputs)
     shard_names = {
         item
         for group in data.get("weightsManifest", [])
@@ -202,13 +302,15 @@ def main() -> int:
         print(f"ERROR: faltan shards referenciados por model.json: {missing[:5]}", file=sys.stderr)
         return 1
 
-    model_path = "./model/model.json"
-    try:
-        relative = Path(os.path.relpath(args.output.resolve(), Path.cwd().resolve()))
-        if ".." not in relative.parts:
-            model_path = f"./{relative.as_posix().strip('/')}/model.json"
-    except ValueError:
-        pass
+    model_path = args.model_path
+    if not model_path:
+        model_path = "./model/model.json"
+        try:
+            relative = Path(os.path.relpath(args.output.resolve(), Path.cwd().resolve()))
+            if ".." not in relative.parts:
+                model_path = f"./{relative.as_posix().strip('/')}/model.json"
+        except ValueError:
+            pass
 
     config = {
         "modelPath": model_path,

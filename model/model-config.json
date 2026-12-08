@@ -4,14 +4,14 @@
   "input": {
     "width": 320,
     "height": 320,
-    "type": "uint8",
+    "type": "int32",
     "normalize": "none"
   },
   "outputs": {
-    "boxes": "detection_boxes",
-    "scores": "detection_scores",
-    "classes": "detection_classes",
-    "count": "num_detections"
+    "boxes": "Identity",
+    "scores": "Identity_2",
+    "classes": "Identity_1",
+    "count": "Identity_3"
   },
   "labels": [
     "billete_20",

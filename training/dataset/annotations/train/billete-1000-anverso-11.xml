@@ -1,0 +1,26 @@
+<annotation>
+	<folder>images</folder>
+	<filename>billete-1000-anverso-11.jpg</filename>
+	<path>C:\Users\santi\OneDrive\Documents\IA\proyecto\training\dataset\raw\images\billete-1000-anverso-11.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1152</width>
+		<height>3000</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>billete_1000</name>
+		<pose>Unspecified</pose>
+		<truncated>1</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>12</xmin>
+			<ymin>19</ymin>
+			<xmax>1152</xmax>
+			<ymax>2997</ymax>
+		</bndbox>
+	</object>
+</annotation>

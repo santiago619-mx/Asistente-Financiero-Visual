@@ -13,7 +13,7 @@
  * caché anterior y activar el aviso de actualización de la app.
  */
 
-const CACHE_VERSION = 'afv-v1.0.0-5';
+const CACHE_VERSION = 'afv-v1.0.0-6';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const MODEL_CACHE = `${CACHE_VERSION}-model`;
 const APP_BASE = new URL('./', self.location.href);

@@ -1,0 +1,16 @@
+model_checkpoint_path: "ckpt-10"
+all_model_checkpoint_paths: "ckpt-4"
+all_model_checkpoint_paths: "ckpt-5"
+all_model_checkpoint_paths: "ckpt-6"
+all_model_checkpoint_paths: "ckpt-7"
+all_model_checkpoint_paths: "ckpt-8"
+all_model_checkpoint_paths: "ckpt-9"
+all_model_checkpoint_paths: "ckpt-10"
+all_model_checkpoint_timestamps: 1796735436.244918
+all_model_checkpoint_timestamps: 1796735639.4507835
+all_model_checkpoint_timestamps: 1796735849.0903378
+all_model_checkpoint_timestamps: 1796736051.3420026
+all_model_checkpoint_timestamps: 1796736253.787235
+all_model_checkpoint_timestamps: 1796736455.2133038
+all_model_checkpoint_timestamps: 1796737250.253926
+last_preserved_timestamp: 1796734765.7043903

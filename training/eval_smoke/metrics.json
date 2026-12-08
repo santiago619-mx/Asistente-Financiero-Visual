@@ -1,0 +1,105 @@
+{
+  "saved_model": "training\\exported_smoke\\saved_model",
+  "split": "val",
+  "images": 1,
+  "iou": 0.5,
+  "score_threshold_ap": 0.05,
+  "app_threshold": 0.55,
+  "map50": 0.0,
+  "precision_app": 0.0,
+  "recall_app": 0.0,
+  "f1_app": 0.0,
+  "true_positives_app": 0,
+  "false_positives_app": 0,
+  "false_negatives_app": 1,
+  "per_class": {
+    "billete_20": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_50": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_100": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_200": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_500": {
+      "ground_truth": 1,
+      "detections": 0,
+      "ap50": 0.0,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 1
+    },
+    "billete_1000": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "moneda_1": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "moneda_2": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "moneda_5": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "moneda_10": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "moneda_20": {
+      "ground_truth": 0,
+      "detections": 0,
+      "ap50": null,
+      "true_positives_app": 0,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    }
+  }
+}

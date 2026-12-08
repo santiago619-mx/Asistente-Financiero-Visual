@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Bench TFJS</title>
+</head>
+<body>
+  <pre id="out">Cargando…</pre>
+  <script src="../vendor/tf.min.js"></script>
+  <script>
+    (async () => {
+      const out = document.getElementById('out');
+      const log = (text) => { out.textContent += `\n${text}`; console.log(text); };
+      try {
+        const useWebgl = await tf.setBackend('webgl').catch(() => false);
+        if (!useWebgl) await tf.setBackend('cpu');
+        await tf.ready();
+        log(`backend=${tf.getBackend()} webgl=${useWebgl}`);
+        const model = await tf.loadGraphModel('../model/model.json');
+        log(`outputs=${(model.outputs || []).map((x) => x.name).join(',')}`);
+        const base = tf.zeros([1, 320, 320, 3], 'int32');
+        for (let i = 0; i < 3; i += 1) {
+          const warm = await model.executeAsync(base);
+          (Array.isArray(warm) ? warm : [warm]).forEach((tensor) => tensor.dispose?.());
+        }
+        const times = [];
+        for (let i = 0; i < 12; i += 1) {
+          const started = performance.now();
+          const result = await model.executeAsync(base);
+          times.push(performance.now() - started);
+          (Array.isArray(result) ? result : [result]).forEach((tensor) => tensor.dispose?.());
+        }
+        base.dispose();
+        times.sort((a, b) => a - b);
+        const median = times[Math.floor(times.length / 2)];
+        const p95 = times[Math.max(0, Math.ceil(times.length * 0.95) - 1)];
+        log(`times=${times.map((value) => value.toFixed(1)).join(',')}`);
+        log(`median_ms=${median.toFixed(1)} p95_ms=${p95.toFixed(1)} fps=${(1000 / median).toFixed(1)}`);
+        document.title = 'DONE';
+      } catch (error) {
+        log(`ERROR ${error?.stack || error}`);
+        document.title = 'ERROR';
+      }
+    })();
+  </script>
+</body>
+</html>

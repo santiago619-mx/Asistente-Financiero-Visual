@@ -10,14 +10,30 @@
 #   pip install -r training/requirements.txt
 #
 # La API TFOD se instala aparte desde tensorflow/models (ver training/README.md).
+#
+# Notas de compatibilidad:
+# - matplotlib 3.7.x es la última rama que funciona con pyparsing 2.4.7, que
+#   fija la API TFOD. Una versión más nueva rompe el import de visualization_utils.
+# - setuptools < 81 conserva pkg_resources, que tensorflow_hub todavía importa.
+# - tensorflow-io 0.31.0 es la última rueda disponible para Python 3.11 en
+#   Windows y cubre el import de deepmac_meta_arch.
+# - pycocotools no se usa en este proyecto (la evaluación es propia). En Linux
+#   puedes instalarlo; en Windows requiere compilador C++ y se puede omitir.
 
 tensorflow==2.15.1
 tensorflowjs==4.22.0
+tensorflow-io==0.31.0
+tf-slim==1.1.0
 numpy>=1.23,<2
 protobuf>=3.20.3,<4
 Pillow>=9.5,<11
 lxml>=4.9
-matplotlib>=3.7
-pycocotools>=2.0.7
+matplotlib==3.7.5
+pyparsing==2.4.7
+setuptools<81
 Cython>=0.29.36
 contextlib2>=21.6.0
+scipy>=1.10
+tensorflow-hub>=0.16.1
+tf-keras>=2.13,<2.16
+# pycocotools>=2.0.7  # opcional; no lo necesita la evaluación de este proyecto

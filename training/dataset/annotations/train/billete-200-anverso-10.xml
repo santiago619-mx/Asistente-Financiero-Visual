@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<annotation>
+	<folder>images</folder>
+	<filename>billete-200-anverso-10.jpg</filename>
+	<path>C:\Users\santi\OneDrive\Documents\IA\proyecto\training\dataset\raw\images\billete-200-anverso-10.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>2252</width>
+		<height>4000</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>billete_200</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>232</xmin>
+			<ymin>112</ymin>
+			<xmax>1997</xmax>
+			<ymax>3651</ymax>
+		</bndbox>
+	</object>
+</annotation>

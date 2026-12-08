@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Prueba TFJS</title>
+  <style>
+    body { font: 16px/1.4 monospace; margin: 20px; background: #111; color: #eee; }
+    pre { white-space: pre-wrap; }
+    img { max-width: 480px; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <h1>Prueba de inferencia TFJS</h1>
+  <p id="status">Cargando…</p>
+  <img id="preview" alt="Imagen de prueba">
+  <pre id="out"></pre>
+  <script src="../vendor/tf.min.js"></script>
+  <script>
+    (async () => {
+      const status = document.getElementById('status');
+      const pre = document.getElementById('out');
+      const log = (text) => { pre.textContent += text + '\n'; console.log(text); };
+      try {
+        const params = new URLSearchParams(location.search);
+        const modelUrl = params.get('model') || '../training/tfjs_smoke2/model.json';
+        const imageUrl = params.get('image') || '../training/dataset/images/val/500-reverso-50.jpeg';
+        log(`tfjs ${tf.version_core || tf.version?.tfjs || '?'}`);
+        try { await tf.setBackend('webgl'); } catch (error) { log(`webgl falló: ${error}`); }
+        if (!tf.getBackend()) await tf.setBackend('cpu');
+        await tf.ready();
+        log(`backend ${tf.getBackend()}`);
+        log(`modelo ${modelUrl}`);
+        const model = await tf.loadGraphModel(modelUrl);
+        log(`inputs ${JSON.stringify(model.inputs?.map((x) => ({ name: x.name, shape: x.shape, dtype: x.dtype })))}`);
+        log(`outputs ${JSON.stringify(model.outputs?.map((x) => ({ name: x.name, shape: x.shape, dtype: x.dtype })))}`);
+        const img = document.getElementById('preview');
+        img.src = imageUrl;
+        await img.decode();
+        let input = tf.browser.fromPixels(img);
+        input = tf.image.resizeBilinear(input.toFloat(), [320, 320]).cast('uint8').expandDims(0);
+        log(`input ${JSON.stringify(input.shape)} ${input.dtype}`);
+        const started = performance.now();
+        const out = await model.executeAsync(input);
+        const elapsed = performance.now() - started;
+        input.dispose();
+        log(`executeAsync ${elapsed.toFixed(0)} ms; tipo ${Array.isArray(out) ? 'array' : (out && out.dispose ? 'tensor' : typeof out)}`);
+        const entries = Array.isArray(out)
+          ? out.map((tensor, index) => [`#${index}`, tensor])
+          : (out && out.dispose ? [['single', out]] : Object.entries(out || {}));
+        for (const [name, tensor] of entries) {
+          const data = await tensor.data();
+          const values = Array.from(data.slice(0, 12)).map((value) => Number(value.toFixed(6)));
+          log(`${name}: shape=${JSON.stringify(tensor.shape)} dtype=${tensor.dtype} min=${Math.min(...Array.from(data)).toFixed(6)} max=${Math.max(...Array.from(data)).toFixed(6)} first=${JSON.stringify(values)}`);
+          tensor.dispose?.();
+        }
+        status.textContent = 'OK';
+      } catch (error) {
+        status.textContent = 'ERROR';
+        log(String(error?.stack || error));
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -27,6 +27,7 @@ training/
     ├── validate_dataset.py            # revisa XML, cajas, duplicados y balance
     ├── split_dataset.py               # divide raw/ en train/val/test
     ├── prepare_tfrecords.py           # Pascal VOC -> TFRecord TFOD
+    ├── configure_pipeline.py          # pipeline.config desde el checkpoint COCO
     ├── evaluate_saved_model.py        # mAP@0.5, precisión, recall, F1
     └── convert_to_tfjs.py             # SavedModel -> TFJS + model-config.json
 ```

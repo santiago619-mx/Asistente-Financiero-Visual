@@ -1,0 +1,105 @@
+{
+  "saved_model": "training\\exported_model\\saved_model",
+  "split": "val",
+  "images": 34,
+  "iou": 0.5,
+  "score_threshold_ap": 0.05,
+  "app_threshold": 0.55,
+  "map50": 0.9114,
+  "precision_app": 0.9333,
+  "recall_app": 0.8,
+  "f1_app": 0.8615,
+  "true_positives_app": 28,
+  "false_positives_app": 2,
+  "false_negatives_app": 7,
+  "per_class": {
+    "billete_20": {
+      "ground_truth": 2,
+      "detections": 124,
+      "ap50": 1.0,
+      "true_positives_app": 2,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_50": {
+      "ground_truth": 2,
+      "detections": 51,
+      "ap50": 1.0,
+      "true_positives_app": 2,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_100": {
+      "ground_truth": 3,
+      "detections": 105,
+      "ap50": 1.0,
+      "true_positives_app": 3,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_200": {
+      "ground_truth": 3,
+      "detections": 85,
+      "ap50": 0.4583,
+      "true_positives_app": 1,
+      "false_positives_app": 2,
+      "false_negatives_app": 2
+    },
+    "billete_500": {
+      "ground_truth": 4,
+      "detections": 170,
+      "ap50": 1.0,
+      "true_positives_app": 4,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "billete_1000": {
+      "ground_truth": 3,
+      "detections": 92,
+      "ap50": 1.0,
+      "true_positives_app": 3,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    },
+    "moneda_1": {
+      "ground_truth": 3,
+      "detections": 76,
+      "ap50": 0.9167,
+      "true_positives_app": 1,
+      "false_positives_app": 0,
+      "false_negatives_app": 2
+    },
+    "moneda_2": {
+      "ground_truth": 4,
+      "detections": 109,
+      "ap50": 0.8409,
+      "true_positives_app": 3,
+      "false_positives_app": 0,
+      "false_negatives_app": 1
+    },
+    "moneda_5": {
+      "ground_truth": 4,
+      "detections": 123,
+      "ap50": 0.9167,
+      "true_positives_app": 3,
+      "false_positives_app": 0,
+      "false_negatives_app": 1
+    },
+    "moneda_10": {
+      "ground_truth": 4,
+      "detections": 77,
+      "ap50": 0.8929,
+      "true_positives_app": 3,
+      "false_positives_app": 0,
+      "false_negatives_app": 1
+    },
+    "moneda_20": {
+      "ground_truth": 3,
+      "detections": 81,
+      "ap50": 1.0,
+      "true_positives_app": 3,
+      "false_positives_app": 0,
+      "false_negatives_app": 0
+    }
+  }
+}

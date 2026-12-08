@@ -1,0 +1,26 @@
+<annotation>
+	<folder>images</folder>
+	<filename>moneda-5-cara-12.png</filename>
+	<path>C:\Users\santi\OneDrive\Documents\IA\proyecto\training\dataset\raw\images\moneda-5-cara-12.png</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1200</width>
+		<height>1600</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>moneda_5</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>88</xmin>
+			<ymin>478</ymin>
+			<xmax>710</xmax>
+			<ymax>959</ymax>
+		</bndbox>
+	</object>
+</annotation>

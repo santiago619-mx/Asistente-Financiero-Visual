@@ -90,7 +90,7 @@ En DevTools → Application:
 
 - [ ] Manifest válido, nombre, iconos 192/512 y `start_url`.
 - [ ] Service worker activo con scope `./`.
-- [ ] Cachés `afv-v1.0.0-5-static` y, si hay modelo, `afv-v1.0.0-5-model`.
+- [ ] Cachés `afv-v1.0.0-6-static` y, si hay modelo, `afv-v1.0.0-6-model`.
 - [ ] No hay cachés de versiones anteriores después de activar una nueva.
 
 ### Auditoría automática de accesibilidad

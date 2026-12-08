@@ -1,0 +1,72 @@
+{
+  "root": "C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset",
+  "images": 285,
+  "objects": 286,
+  "splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "counts": {
+    "train": {
+      "billete_200": 20,
+      "billete_500": 22,
+      "billete_100": 19,
+      "billete_1000": 20,
+      "billete_20": 19,
+      "billete_50": 17,
+      "moneda_1": 19,
+      "moneda_10": 23,
+      "moneda_2": 20,
+      "moneda_20": 27,
+      "moneda_5": 22
+    },
+    "val": {
+      "billete_500": 4,
+      "billete_100": 3,
+      "billete_1000": 3,
+      "billete_20": 2,
+      "billete_200": 3,
+      "billete_50": 2,
+      "moneda_1": 3,
+      "moneda_10": 4,
+      "moneda_2": 4,
+      "moneda_20": 3,
+      "moneda_5": 4
+    },
+    "test": {
+      "billete_100": 2,
+      "billete_1000": 2,
+      "billete_20": 2,
+      "billete_200": 2,
+      "billete_50": 2,
+      "billete_500": 2,
+      "moneda_1": 2,
+      "moneda_10": 2,
+      "moneda_2": 2,
+      "moneda_20": 3,
+      "moneda_5": 2
+    }
+  },
+  "totals": {
+    "billete_20": 23,
+    "billete_50": 21,
+    "billete_100": 24,
+    "billete_200": 25,
+    "billete_500": 28,
+    "billete_1000": 25,
+    "moneda_1": 24,
+    "moneda_2": 26,
+    "moneda_5": 28,
+    "moneda_10": 29,
+    "moneda_20": 33
+  },
+  "balance_ratio": 1.5714285714285714,
+  "warnings": [
+    "Se encontraron 3 imágenes duplicadas por contenido; revisa que no estén en train y val a la vez.",
+    "Duplicada: C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset\\images\\train\\billete-100-reverso-10.jpeg == C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset\\images\\train\\billete-100-reverso-9.jpeg",
+    "Duplicada: C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset\\images\\train\\billete-500-reverso-33.jpeg == C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset\\images\\train\\billete-500-reverso-34.jpeg",
+    "Duplicada: C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset\\images\\train\\billete-100-reverso-5.jpeg == C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset\\images\\test\\billete-100-reverso-6.jpeg"
+  ],
+  "errors": []
+}

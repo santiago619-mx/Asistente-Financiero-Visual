@@ -1,0 +1,33 @@
+{
+  "modelPath": "./model/model.json",
+  "format": "tfod",
+  "input": {
+    "width": 320,
+    "height": 320,
+    "type": "int32",
+    "normalize": "none"
+  },
+  "outputs": {
+    "boxes": "Identity",
+    "scores": "Identity_2",
+    "classes": "Identity_1",
+    "count": "Identity_3"
+  },
+  "labels": [
+    "billete_20",
+    "billete_50",
+    "billete_100",
+    "billete_200",
+    "billete_500",
+    "billete_1000",
+    "moneda_1",
+    "moneda_2",
+    "moneda_5",
+    "moneda_10",
+    "moneda_20"
+  ],
+  "classIdOffset": 1,
+  "minScore": 0.2,
+  "maxDetections": 25,
+  "nmsIou": 0.45
+}

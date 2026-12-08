@@ -1,0 +1,16 @@
+model_checkpoint_path: "ckpt-26"
+all_model_checkpoint_paths: "ckpt-20"
+all_model_checkpoint_paths: "ckpt-21"
+all_model_checkpoint_paths: "ckpt-22"
+all_model_checkpoint_paths: "ckpt-23"
+all_model_checkpoint_paths: "ckpt-24"
+all_model_checkpoint_paths: "ckpt-25"
+all_model_checkpoint_paths: "ckpt-26"
+all_model_checkpoint_timestamps: 1796743383.2202094
+all_model_checkpoint_timestamps: 1796743461.6019347
+all_model_checkpoint_timestamps: 1796743535.5719101
+all_model_checkpoint_timestamps: 1796743608.5748708
+all_model_checkpoint_timestamps: 1796743682.0392866
+all_model_checkpoint_timestamps: 1796743755.920802
+all_model_checkpoint_timestamps: 1796743829.3336866
+last_preserved_timestamp: 1796741925.9869642

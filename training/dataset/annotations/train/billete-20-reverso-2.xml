@@ -1,0 +1,26 @@
+<annotation>
+	<folder>images</folder>
+	<filename>billete-20-reverso-2.jpg</filename>
+	<path>C:\Users\santi\OneDrive\Documents\IA\proyecto\training\dataset\raw\images\billete-20-reverso-2.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>4000</width>
+		<height>2252</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>billete_20</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>344</xmin>
+			<ymin>349</ymin>
+			<xmax>3141</xmax>
+			<ymax>1937</ymax>
+		</bndbox>
+	</object>
+</annotation>

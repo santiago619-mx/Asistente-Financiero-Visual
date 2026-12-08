@@ -1,0 +1,1137 @@
+{
+  "root": "C:\\Users\\santi\\OneDrive\\Documents\\IA\\proyecto\\training\\dataset",
+  "dry_run": false,
+  "changed": [
+    {
+      "image": "images\\test\\billete-20-anverso-8.jpg",
+      "xml": "annotations\\test\\billete-20-anverso-8.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\test\\billete-200-anverso-4.jpg",
+      "xml": "annotations\\test\\billete-200-anverso-4.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\test\\billete-200-reverso-6.jpg",
+      "xml": "annotations\\test\\billete-200-reverso-6.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-anverso-11.jpg",
+      "xml": "annotations\\train\\billete-20-anverso-11.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-anverso-3.jpg",
+      "xml": "annotations\\train\\billete-20-anverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-anverso-4.jpg",
+      "xml": "annotations\\train\\billete-20-anverso-4.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-anverso-5.jpg",
+      "xml": "annotations\\train\\billete-20-anverso-5.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-anverso-7.jpg",
+      "xml": "annotations\\train\\billete-20-anverso-7.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-anverso-9.jpg",
+      "xml": "annotations\\train\\billete-20-anverso-9.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-reverso-10.jpg",
+      "xml": "annotations\\train\\billete-20-reverso-10.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-reverso-11.jpg",
+      "xml": "annotations\\train\\billete-20-reverso-11.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-reverso-12.jpg",
+      "xml": "annotations\\train\\billete-20-reverso-12.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-reverso-8.jpg",
+      "xml": "annotations\\train\\billete-20-reverso-8.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\train\\billete-20-reverso-9.jpg",
+      "xml": "annotations\\train\\billete-20-reverso-9.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-10.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-10.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-11.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-11.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-12.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-12.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-2.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-2.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-3.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-5.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-5.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-7.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-7.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-8.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-8.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-anverso-9.jpg",
+      "xml": "annotations\\train\\billete-200-anverso-9.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-1.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-1.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-10.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-10.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-11.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-11.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-12.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-12.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-13.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-13.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-2.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-2.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-3.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-4.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-4.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-7.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-7.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\train\\billete-200-reverso-9.jpg",
+      "xml": "annotations\\train\\billete-200-reverso-9.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\val\\billete-20-reverso-3.jpg",
+      "xml": "annotations\\val\\billete-20-reverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\val\\billete-20-reverso-6.jpg",
+      "xml": "annotations\\val\\billete-20-reverso-6.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\val\\billete-200-anverso-6.jpg",
+      "xml": "annotations\\val\\billete-200-anverso-6.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\val\\billete-200-reverso-5.jpg",
+      "xml": "annotations\\val\\billete-200-reverso-5.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "images\\val\\billete-200-reverso-8.jpg",
+      "xml": "annotations\\val\\billete-200-reverso-8.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-10.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-11.jpg",
+      "xml": "raw\\annotations\\billete-20-anverso-11.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-3.jpg",
+      "xml": "raw\\annotations\\billete-20-anverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-4.jpg",
+      "xml": "raw\\annotations\\billete-20-anverso-4.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-5.jpg",
+      "xml": "raw\\annotations\\billete-20-anverso-5.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-6.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-7.jpg",
+      "xml": "raw\\annotations\\billete-20-anverso-7.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-8.jpg",
+      "xml": "raw\\annotations\\billete-20-anverso-8.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-anverso-9.jpg",
+      "xml": "raw\\annotations\\billete-20-anverso-9.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-10.jpg",
+      "xml": "raw\\annotations\\billete-20-reverso-10.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-11.jpg",
+      "xml": "raw\\annotations\\billete-20-reverso-11.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-12.jpg",
+      "xml": "raw\\annotations\\billete-20-reverso-12.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-13.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-3.jpg",
+      "xml": "raw\\annotations\\billete-20-reverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-4.jpg",
+      "xml": null,
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-5.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-6.jpg",
+      "xml": "raw\\annotations\\billete-20-reverso-6.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-7.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-8.jpg",
+      "xml": "raw\\annotations\\billete-20-reverso-8.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-20-reverso-9.jpg",
+      "xml": "raw\\annotations\\billete-20-reverso-9.xml",
+      "orientation": 3,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        4000,
+        2252
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-1.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-10.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-10.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-11.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-11.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-12.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-12.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-13.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-14.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-15.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-2.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-2.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-28.jpg",
+      "xml": null,
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-3.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-4.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-4.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-5.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-5.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-6.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-6.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-7.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-7.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-8.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-8.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-anverso-9.jpg",
+      "xml": "raw\\annotations\\billete-200-anverso-9.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-1.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-1.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-10.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-10.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-11.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-11.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-12.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-12.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-13.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-13.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-2.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-2.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-3.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-3.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-4.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-4.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-5.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-5.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-6.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-6.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-7.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-7.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-8.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-8.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    },
+    {
+      "image": "raw\\images\\billete-200-reverso-9.jpg",
+      "xml": "raw\\annotations\\billete-200-reverso-9.xml",
+      "orientation": 6,
+      "original_size": [
+        4000,
+        2252
+      ],
+      "normalized_size": [
+        2252,
+        4000
+      ]
+    }
+  ]
+}

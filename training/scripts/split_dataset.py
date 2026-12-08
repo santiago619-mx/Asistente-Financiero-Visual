@@ -67,31 +67,41 @@ def primary_class(xml_path: Path) -> str | None:
 
 
 def allocate(count: int, ratios: dict[str, float]) -> dict[str, int]:
-    """Reparte un grupo pequeño sin dejar clases fuera de train/val."""
-    result = {split: 0 for split in ratios}
+    """Reparte un grupo estratificado respetando 80/10/10 y los mínimos.
+
+    Con grupos pequeños (una clase con 21–33 fotos) redondear cada split por
+    separado deja val/test casi vacíos. Este reparto usa cuotas ideales, fuerza
+    al menos un ejemplo por split cuando hay suficientes fotos y asigna los
+    residuos por mayor fracción. Así una clase de 26 fotos queda 20/3/3 en vez
+    de 24/1/1.
+    """
+    splits = list(ratios)
     if count <= 0:
+        return {split: 0 for split in splits}
+
+    # Para 1 o 2 fotos no se puede llenar train/val/test; se prioriza train.
+    if count < len(splits):
+        result = {split: 0 for split in splits}
+        for split in splits[:count]:
+            result[split] = 1
         return result
 
-    result["train"] = 1
-    remaining = count - 1
+    ideal = {split: count * ratios[split] for split in splits}
+    result = {split: max(1, int(ideal[split])) for split in splits}
 
-    if count >= 3 and ratios.get("val", 0) > 0:
-        result["val"] = 1
-        remaining -= 1
-    if count >= 8 and ratios.get("test", 0) > 0:
-        result["test"] = 1
-        remaining -= 1
-
-    for split, ratio in ratios.items():
-        if remaining <= 0:
+    # Si los mínimos se pasaron del total, quita del split con más ejemplos.
+    while sum(result.values()) > count:
+        candidates = [split for split in splits if result[split] > 1]
+        if not candidates:
             break
-        extra = int(round(remaining * ratio))
-        extra = min(extra, remaining)
-        result[split] += extra
-        remaining -= extra
+        largest = max(candidates, key=lambda split: result[split])
+        result[largest] -= 1
 
-    # Cualquier residuo va a train para no perder ejemplos.
-    result["train"] += remaining
+    # Reparte el residuo por mayor fracción; en empate gana train.
+    while sum(result.values()) < count:
+        split = max(splits, key=lambda item: (ideal[item] - int(ideal[item]), ratios[item]))
+        result[split] += 1
+
     return result
 
 
@@ -111,6 +121,17 @@ def main() -> int:
     if not xmls:
         print("ERROR: no se encontraron XML.", file=sys.stderr)
         return 2
+
+    # --force debe reemplazar la división, no mezclar archivos de una corrida
+    # anterior. Sin esto, una foto reasignada queda duplicada en train y val.
+    if args.force:
+        for split in ratios:
+            for folder in (
+                args.output / "images" / split,
+                args.output / "annotations" / split,
+            ):
+                if folder.is_dir():
+                    shutil.rmtree(folder)
 
     paired = sorted(set(images) & set(xmls))
     missing_xml = sorted(set(images) - set(xmls))
